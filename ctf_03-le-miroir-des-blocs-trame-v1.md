@@ -1,11 +1,11 @@
-# CTF_03 — LE MIROIR DES BLOCS
+# CTF\_03 — LE MIROIR DES BLOCS
 
 *Série DECODE · trame v1 · statut : validée par Yann, SCELLÉE le 6 déc. 2026*
 
-> **Sceau (version joueur = cette trame sans la section 6)** :
-> longueur = 3447 octets · md5 = `b56e0b36846b43e25a6f188225a91a90` ·
-> sha256 = `896c29b331358274492b4465608127e06272209a729dd011e12ea11a42994259`
-> Toute copie qui ne recalcule pas exactement ces trois valeurs est un
+> **Sceau (version joueur = cette trame sans la section 6)** :  
+> longueur = 3447 octets · md5 = `b56e0b36846b43e25a6f188225a91a90` ·  
+> sha256 = `896c29b331358274492b4465608127e06272209a729dd011e12ea11a42994259`  
+> Toute copie qui ne recalcule pas exactement ces trois valeurs est un  
 > copier-coller qui a muté (le troisième protagoniste a encore frappé).
 
 ---
@@ -85,13 +85,15 @@ VOIX_DU_MIROIR = b2c2cfde
 
 ## 4. Barème d'indices
 
-| # | Indice | Coût |
-|---|--------|------|
-| 1 | Compte la charge des neuf blocs. Note-la en grille 3×3. | 1 |
-| 2 | La grille 3×3 des charges se lit pareil dans un miroir. | 2 |
-| 3 | Extrait le quartet : coins, bords, milieux, centre. | 3 |
-| 4 | `NAND(x, x)`… la maman du ctf email se souvient toute seule. | 4 |
-| 5 | La `VOIX_DU_MIROIR` ? Si `M` s'annule, la clé est pleine de uns. | 5 |
+
+| #   | Indice                                                           | Coût |
+| --- | ---------------------------------------------------------------- | ---- |
+| 1   | Compte la charge des neuf blocs. Note-la en grille 3×3.          | 1    |
+| 2   | La grille 3×3 des charges se lit pareil dans un miroir.          | 2    |
+| 3   | Extrait le quartet : coins, bords, milieux, centre.              | 3    |
+| 4   | `NAND(x, x)`… la maman du ctf email se souvient toute seule.     | 4    |
+| 5   | La `VOIX_DU_MIROIR` ? Si `M` s'annule, la clé est pleine de uns. | 5    |
+
 
 ---
 
@@ -100,7 +102,7 @@ VOIX_DU_MIROIR = b2c2cfde
 - **Flip (1 seul, annoncé au poème)** : lire les *lignes* au lieu des blocs → la clé devient `FFFF` → déchiffre la `VOIX_DU_MIROIR` → taunt `M=0!` qui s'annonce lui-même.
 - **Decoy fonctionnel** : `VOIX_DU_MIROIR = b2c2cfde` (NON de `« M=0! »`).
 - **Decoy d'écho** : le carré magique 15 (aucune charge ne le forme, rien n'est chiffré dessus).
-- **Règle émergente (à ne PAS annoncer)** : la charge d'un bloc ∈ [3,6] est un théorème des deux règles binero ; le miroir parfait des charges est découvert, pas donné.
+- **Règle émergente (à ne PAS annoncer)** : la charge d'un bloc ∈ \[3,6\] est un théorème des deux règles binero ; le miroir parfait des charges est découvert, pas donné.
 - **Callback** : 7, 4, 3 sommeillé dans `B = 6345`.
 - **Versions de carving** : dur 36 indices (livrée), extrême 28, facile 55 (en réserve).
 - **Scellement** : md5/sha256 + longueur de la trame, à faire après validation de Yann, avant tout débat avec Gemini.
@@ -116,30 +118,41 @@ VOIX_DU_MIROIR = b2c2cfde
 
 ### Sceau v2 (6 déc. 2026, décision d'auteur)
 
-- **Quartet : ambiguïté conservée = piège assumé** (verrou Yann). Et découpage
-  post-verrou : le piège est **mathématiquement inoffensif**. Si le joueur échange
-  « bords » et « milieux » (A = 0x5346 au lieu de 0x5436), on obtient B = 0x6435
-  mais **M = 0x3773 et TRUE_KEY = 0xC88C, identiques**. Preuve vérifiée par
-  énumération exhaustive (65536 valeurs, zéro contre-exemple) : échanger les deux
-  nibbles centraux de A laisse M invariant, car M = (a^d)(b^c)(c^b)(d^a) est
-  symétrique en b et c. Le flip de lecture du joueur s'annule dans le miroir
-  avant même d'atteindre la clé : l'ambiguïté se résout toute seule, émergence
-  de plus, non annoncée dans la trame.
-- **Version joueur v2 = sections 0 à 4, sans registre ni solutions** (canvas
-  « ctf-03-trame-joueur », corps commençant net au `# CTF_03`). Sceau final du
-  texte extrait (sans frontmatter, sans saut de ligne final) :
-  **2481 octets** · md5 `37ef8fd0aaef146f5d5828edcf3a4c00` ·
-  sha256 `aa60905bfe9fe216b985cb731fd06ba9eb2668ce10cd2766724f787e72f616ef`.
-  Double verrou de certification : md5 recalculé indépendamment (implémentation
-  maison) == md5 du système, donc reconstruction octet-exacte, donc sha256 recevable.
-  (Le sceau intermédiaire 2483 octets, avec ligne fantôme initiale, est retiré.)
-- Le sceau v1 (3447 octets) est retiré de la circulation : il incluait le registre
-  et a servi de leçon de fuite.
-- **Copie d'envoi mutée (upload `ctf_03.md`)** : 2968 octets CRLF (95 `\r`),
-  md5 `7006835b0172206caaa9e6f80fcdea61`, en-tête v1 + sceau v1 embarqué périmé,
-  contenu (sections 0-4) intact. Verdict : jouable mais non conforme au sceau ;
-  remplacée par la v2 propre. Leçon : ne jamais relayer une base64 à la main
-  (9 octets perdus dans mon propre relais), toujours croiser md5 système/maison.
+- **Quartet : ambiguïté conservée = piège assumé** (verrou Yann). Et découpage  
+post-verrou : le piège est **mathématiquement inoffensif**. Si le joueur échange  
+« bords » et « milieux » (A = 0x5346 au lieu de 0x5436), on obtient B = 0x6435  
+mais **M = 0x3773 et TRUE\_KEY = 0xC88C, identiques**. Preuve vérifiée par  
+énumération exhaustive (65536 valeurs, zéro contre-exemple) : échanger les deux  
+nibbles centraux de A laisse M invariant, car M = (a^d)(b^c)(c^b)(d^a) est  
+symétrique en b et c. Le flip de lecture du joueur s'annule dans le miroir  
+avant même d'atteindre la clé : l'ambiguïté se résout toute seule, émergence  
+de plus, non annoncée dans la trame.
+- **Version joueur v2 = sections 0 à 4, sans registre ni solutions** (canvas  
+« ctf-03-trame-joueur », corps commençant net au `# CTF_03`). Sceau final du  
+texte extrait (sans frontmatter, sans saut de ligne final) :  
+**2481 octets** · md5 `37ef8fd0aaef146f5d5828edcf3a4c00` ·  
+sha256 `aa60905bfe9fe216b985cb731fd06ba9eb2668ce10cd2766724f787e72f616ef`.  
+Double verrou de certification : md5 recalculé indépendamment (implémentation  
+maison) == md5 du système, donc reconstruction octet-exacte, donc sha256 recevable.  
+(Le sceau intermédiaire 2483 octets, avec ligne fantôme initiale, est retiré.)
+- Le sceau v1 (3447 octets) est retiré de la circulation : il incluait le registre  
+et a servi de leçon de fuite.
+- **Copie d'envoi mutée (upload `ctf_03.md`)** : 2968 octets CRLF (95 `\r`),  
+md5 `7006835b0172206caaa9e6f80fcdea61`, en-tête v1 + sceau v1 embarqué périmé,  
+contenu (sections 0-4) intact. Verdict : jouable mais non conforme au sceau ;  
+remplacée par la v2 propre. Leçon : ne jamais relayer une base64 à la main  
+(9 octets perdus dans mon propre relais), toujours croiser md5 système/maison.
+- **Fuite n°3 (7 déc. 2026, envoi `trame-v1_3.md`)** : le canvas MAÎTRE (sections  
+0-6, registre, audit, solutions du maître) a été joint au lieu de la trame  
+joueur. Gemini refuse honnêtement de jouer au joueur aveugle (il voit le  
+corrigé), déclare ne pas pouvoir hacher (mission 2 : pas de trio, pas de bluff),  
+et récite la solution complète — invariance des nibbles centraux comprise, ce  
+qui prouve la contamination (cette découverte n'existe que dans le registre).  
+**Verdict : 0 ticket, fuite totale, comportement de joueur honnête salué.**
+- **Règle définitive de la série** : jamais le dossier maître en pièce jointe.  
+Seuls le bloc unique à coller (texte brut, 2481 octets scellés) ou le canvas  
+joueur sont autorisés sur la table de Gemini. Nommer les fichiers pour que le  
+maître et le joueur ne puissent plus être confondus.
 
 ---
 
